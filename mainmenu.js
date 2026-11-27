@@ -20,3 +20,26 @@ document.querySelectorAll('.TitleScreen .hyperlinks').forEach(link => {
     right.style.visibility = 'hidden';
   });
 });
+
+const music = document.getElementById('bgMusic');
+
+function startMusic() {
+  music.muted = false;
+  return music.play();
+}
+
+function startOnInteraction() {
+  startMusic()
+    .then(() => {
+      document.removeEventListener('click', startOnInteraction);
+      document.removeEventListener('keydown', startOnInteraction);
+    })
+    .catch(error => console.log('Music could not play:', error));
+}
+
+if (music) {
+  startMusic().catch(() => {
+    document.addEventListener('click', startOnInteraction);
+    document.addEventListener('keydown', startOnInteraction);
+  });
+}
